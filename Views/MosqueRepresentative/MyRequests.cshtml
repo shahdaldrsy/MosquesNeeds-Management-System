@@ -1,0 +1,91 @@
+﻿@model List<MousqeNeed.Models.Request>
+
+@{
+    ViewData["Title"] = "طلباتي";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5" dir="rtl">
+
+    <h2 class="mb-4">طلباتي</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            لا توجد طلبات حتى الآن.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover text-center">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>رقم الطلب</th>
+                        <th>تاريخ الطلب</th>
+                        <th>حالة الطلب</th>
+                        <th>الاحتياجات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @{
+                        int counter = 1;
+                    }
+
+                    @foreach (var request in Model)
+                    {
+                        <tr>
+                            <td>@counter</td>
+
+                            <td>
+                                @request.RequestDate.ToString("yyyy/MM/dd")
+                            </td>
+
+                            <td>
+                                @if (request.Status == "قيد المراجعة")
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        قيد المراجعة
+                                    </span>
+                                }
+                                else if (request.Status == "مقبول")
+                                {
+                                    <span class="badge bg-success">
+                                        مقبول
+                                    </span>
+                                }
+                                else if (request.Status == "مرفوض")
+                                {
+                                    <span class="badge bg-danger">
+                                        مرفوض
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        @request.Status
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                <a asp-controller="Request"
+                                   asp-action="MyRequestDetails"
+                                   asp-route-id="@request.RequestID"
+                                   class="btn btn-primary btn-sm">
+                                    عرض الاحتياجات
+                                </a>
+                            </td>
+                        </tr>
+
+                        counter++;
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+
+</div>

@@ -1,0 +1,121 @@
+﻿@model IEnumerable<MousqeNeed.Models.Role>
+
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "إدارة الصلاحيات";
+}
+
+<div class="users-page" dir="rtl">
+
+    <div class="users-heading">
+        <div>
+            <h2>إدارة الصلاحيات</h2>
+            <p>عرض وتنظيم صلاحيات مستخدمي المنظومة</p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="AddRole"
+           class="add-user-btn">
+            + إضافة صلاحية
+        </a>
+    </div>
+
+    <div class="users-summary">
+        <div class="summary-icon">🔐</div>
+        <div>
+            <p>إجمالي الصلاحيات</p>
+            <h3>@ViewBag.RolesCount</h3>
+        </div>
+    </div>
+
+    <div class="users-table-card">
+
+        <div class="table-heading">
+            <h3>قائمة الصلاحيات</h3>
+            <span class="results-count">
+                @Model.Count() صلاحية
+            </span>
+        </div>
+
+        <form asp-controller="Admin"
+              asp-action="Roles"
+              method="get"
+              class="users-search">
+
+            <div class="search-box">
+                <input type="text"
+                       name="search"
+                       value="@ViewBag.Search"
+                       placeholder="ابحثي باسم الصلاحية أو الوصف..." />
+            </div>
+
+            <button type="submit" class="search-btn">
+                بحث
+            </button>
+
+            <a asp-controller="Admin"
+               asp-action="Roles"
+               class="reset-btn">
+                إعادة تعيين
+            </a>
+        </form>
+
+        <div class="table-responsive">
+            <table class="users-table">
+                <thead>
+                    <tr>
+                        <th>الرقم</th>
+                        <th>اسم الصلاحية</th>
+                        <th>الوصف</th>
+                        <th>العمليات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var role in Model)
+                        {
+                            <tr>
+                                <td>@role.RoleID</td>
+                                <td>@role.RoleName</td>
+                                <td>@role.Description</td>
+
+                                <td>
+                                    <div class="user-actions">
+
+                                        <a asp-controller="Admin"
+                                           asp-action="EditRole"
+                                           asp-route-id="@role.RoleID"
+                                           class="edit-btn">
+                                            تعديل
+                                        </a>
+
+                                        <a asp-controller="Admin"
+                                           asp-action="DeleteRole"
+                                           asp-route-id="@role.RoleID"
+                                           class="delete-btn">
+                                            حذف
+                                        </a>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="empty-message">
+                                لا توجد صلاحيات لعرضها
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+

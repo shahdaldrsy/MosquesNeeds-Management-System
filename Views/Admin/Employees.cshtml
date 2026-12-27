@@ -1,0 +1,165 @@
+﻿@model IEnumerable<MousqeNeed.Models.Employee>
+
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "إدارة الموظفين";
+}
+
+<div class="users-page" dir="rtl">
+
+    <div class="users-heading">
+        <div>
+            <h2>إدارة الموظفين</h2>
+            <p>عرض ومتابعة بيانات موظفي المنظومة</p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="AddEmployee"
+           class="add-user-btn">
+            <span>＋</span>
+            إضافة موظف جديد
+        </a>
+    </div>
+
+    <div class="users-summary">
+        <div class="summary-icon">♙</div>
+        <div>
+            <span>عدد الموظفين</span>
+            <h2>@ViewBag.EmployeesCount</h2>
+        </div>
+    </div>
+
+    <div class="users-table-card">
+
+        <div class="table-heading">
+            <div>
+                <h4>قائمة الموظفين</h4>
+                <p>جميع الموظفين المسجلين في المنظومة</p>
+            </div>
+
+            <span class="results-count">
+                @Model.Count() نتيجة
+            </span>
+        </div>
+
+        <form asp-controller="Admin"
+              asp-action="Employees"
+              method="get"
+              class="users-search">
+
+            <div class="search-box">
+                <span>⌕</span>
+
+                <input type="text"
+                       name="search"
+                       value="@ViewBag.Search"
+                       placeholder="ابحث بالاسم أو البريد الإلكتروني أو الهاتف..." />
+            </div>
+
+            <button type="submit" class="search-btn">
+                بحث
+            </button>
+
+            <a asp-controller="Admin"
+               asp-action="Employees"
+               class="reset-btn">
+                عرض الكل
+            </a>
+
+        </form>
+
+        <div class="table-responsive">
+
+            <table class="users-table">
+
+                <thead>
+                    <tr>
+                        <th>الرقم</th>
+                        <th>بيانات الموظف</th>
+                        <th>رقم الهاتف</th>
+                        <th>المسمى الوظيفي</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Any())
+                    {
+                        @foreach (var employee in Model)
+                        {
+                            <tr>
+
+                                <td class="user-number">
+                                    @(Model.ToList().IndexOf(employee) + 1)
+                                </td>
+
+                                <td>
+                                    <div class="user-info">
+
+                                        <div class="user-avatar">
+                                            @(string.IsNullOrEmpty(employee.EFullName)
+                                                ? "؟"
+                                                : employee.EFullName.Substring(0, 1))
+                                        </div>
+
+                                        <div>
+                                            <strong>@employee.EFullName</strong>
+                                            <small>@employee.E_Email</small>
+                                        </div>
+
+                                    </div>
+                                </td>
+
+                                <td class="phone-cell">
+                                    @employee.Ephone
+                                </td>
+
+                                <td>
+                                    <span class="role-badge">
+                                        @employee.JobTitle
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="user-actions">
+
+                                        <a asp-controller="Admin"
+                                           asp-action="EditEmployee"
+                                           asp-route-id="@employee.EmployeeID"
+                                           class="edit-btn">
+                                            ✎ تعديل
+                                        </a>
+
+                                        <a asp-controller="Admin"
+                                           asp-action="DeleteEmployee"
+                                           asp-route-id="@employee.EmployeeID"
+                                           class="delete-btn">
+                                            🗑 حذف
+                                        </a>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                لا توجد نتائج مطابقة للبحث.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+

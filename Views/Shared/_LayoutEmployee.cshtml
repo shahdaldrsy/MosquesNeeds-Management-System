@@ -1,0 +1,329 @@
+﻿
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>@ViewBag.Title - MousqeNeed</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background: #f3f5f8;
+            color: #263b50;
+        }
+
+        .representative-wrapper {
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .topbar {
+            background: #263b50;
+            min-height: 75px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 30px;
+            gap: 15px;
+            flex-wrap: wrap;
+            color: white;
+        }
+
+            .topbar h4 {
+                margin: 0;
+                font-size: 19px;
+                font-weight: bold;
+            }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .representative-label {
+            background: #eaf1f7;
+            color: #315d7d;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .topbar-btn {
+            display: inline-block;
+            padding: 9px 14px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .home-btn {
+            background: #e8edf2;
+            color: #263b50;
+        }
+
+            .home-btn:hover {
+                background: #d5dee7;
+                color: #263b50;
+            }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+            .logout-btn:hover {
+                background: #bb2635;
+                color: white;
+            }
+
+        .page-content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        /* الإشعارات */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 350px;
+            max-width: calc(100% - 40px);
+            padding: 16px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            animation: showNotification 0.4s ease;
+        }
+
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notification-icon {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .notification-message {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .notification-close {
+            border: none;
+            background: transparent;
+            font-size: 22px;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .notification.success {
+            border-right: 5px solid #22a06b;
+            color: #18794e;
+            background: #eaf8f0;
+        }
+
+        .notification.info {
+            border-right: 5px solid #3182ce;
+            color: #2463a5;
+            background: #edf5ff;
+        }
+
+        .notification.warning {
+            border-right: 5px solid #e5a000;
+            color: #946200;
+            background: #fff8df;
+        }
+
+        .notification.error {
+            border-right: 5px solid #dc3545;
+            color: #b42332;
+            background: #fff0f0;
+        }
+
+        .notification.hide {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: 0.4s;
+        }
+
+        @@keyframes showNotification {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* الشاشات الصغيرة */
+        @@media (max-width: 768px) {
+            .topbar {
+                padding: 15px;
+            }
+
+            .topbar-actions {
+                width: 100%;
+            }
+
+            .page-content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="representative-wrapper">
+
+        <!-- الشريط العلوي -->
+        <header class="topbar">
+            <div class="d-flex align-items-center justify-content-center gap-3">
+                <img src="~/logo.png"
+                     alt="شعار منظومة احتياجات المساجد"
+                     style="width:55px; height:55px; object-fit:contain; border-radius:10px;" />
+
+                <h4 class="mb-0">منظومة احتياجات المساجد</h4>
+            </div>
+
+            <div class="topbar-actions">
+
+                <span class="representative-label">
+                    الموظف
+                </span>
+
+                <a asp-controller="Employee"
+                   asp-action="Index"
+                   class="topbar-btn home-btn">
+                    الرئيسية
+                </a>
+
+                <a asp-controller="Account"
+                   asp-action="Logout"
+                   class="topbar-btn logout-btn">
+                    تسجيل الخروج
+                </a>
+
+            </div>
+
+        </header>
+
+        <!-- محتوى الصفحة -->
+        <main class="page-content">
+            @RenderBody()
+        </main>
+
+        <!-- التذييل -->
+        <footer class="site-footer">
+            <div class="container text-center">
+                <p class="mb-0">
+                    © 2026 منظومة احتياجات المساجد
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- إشعارات النظام -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="notification success">
+            <div class="notification-content">
+                <span class="notification-icon">✓</span>
+                <span class="notification-message">@TempData["Success"]</span>
+            </div>
+            <button class="notification-close" onclick="closeNotification(this)">×</button>
+        </div>
+    }
+
+    @if (TempData["Info"] != null)
+    {
+        <div class="notification info">
+            <div class="notification-content">
+                <span class="notification-icon">ℹ</span>
+                <span class="notification-message">@TempData["Info"]</span>
+            </div>
+            <button class="notification-close" onclick="closeNotification(this)">×</button>
+        </div>
+    }
+
+    @if (TempData["Warning"] != null)
+    {
+        <div class="notification warning">
+            <div class="notification-content">
+                <span class="notification-icon">!</span>
+                <span class="notification-message">@TempData["Warning"]</span>
+            </div>
+            <button class="notification-close" onclick="closeNotification(this)">×</button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="notification error">
+            <div class="notification-content">
+                <span class="notification-icon">✕</span>
+                <span class="notification-message">@TempData["Error"]</span>
+            </div>
+            <button class="notification-close" onclick="closeNotification(this)">×</button>
+        </div>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        function closeNotification(button) {
+            const notification = button.closest('.notification');
+
+            if (notification) {
+                notification.classList.add('hide');
+
+                setTimeout(function () {
+                    notification.remove();
+                }, 400);
+            }
+        }
+
+        document.querySelectorAll('.notification').forEach(function (notification) {
+            setTimeout(function () {
+                if (notification.parentElement) {
+                    notification.classList.add('hide');
+
+                    setTimeout(function () {
+                        notification.remove();
+                    }, 400);
+                }
+            }, 5000);
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

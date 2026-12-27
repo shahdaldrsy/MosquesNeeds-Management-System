@@ -1,0 +1,155 @@
+﻿@model MousqeNeed.Models.Role
+
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "حذف الصلاحية";
+}
+
+<style>
+    .role-delete-page {
+        padding: 30px;
+        direction: rtl;
+    }
+
+    .role-delete-heading {
+        margin-bottom: 25px;
+    }
+
+        .role-delete-heading h2 {
+            color: #263f52;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .role-delete-heading p {
+            color: #777;
+            margin: 0;
+        }
+
+    .role-delete-card {
+        max-width: 650px;
+        margin: 25px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+    }
+
+    .role-delete-warning {
+        background: #fff3f3;
+        color: #b83232;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .role-delete-info {
+        margin-bottom: 22px;
+    }
+
+        .role-delete-info label {
+            display: block;
+            color: #29465b;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .role-delete-info p {
+            background: #f5f6f8;
+            padding: 13px;
+            border-radius: 7px;
+            margin: 0;
+            color: #444;
+        }
+
+    .role-delete-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+        .role-delete-actions button,
+        .role-delete-actions a {
+            border: none;
+            border-radius: 7px;
+            padding: 12px 25px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+    .role-delete-confirm {
+        background: #c94343;
+        color: white;
+    }
+
+        .role-delete-confirm:hover {
+            background: #a93232;
+        }
+
+    .role-delete-cancel {
+        background: #e9edf1;
+        color: #34495e;
+    }
+
+        .role-delete-cancel:hover {
+            background: #dce2e8;
+        }
+</style>
+
+<div class="role-delete-page">
+
+    <div class="role-delete-heading">
+        <h2>حذف الصلاحية</h2>
+        <p>مراجعة بيانات الصلاحية قبل حذفها</p>
+    </div>
+
+    <div class="role-delete-card">
+
+        <div class="role-delete-warning">
+            هل أنت متأكد من حذف هذه الصلاحية؟
+        </div>
+
+        <div class="role-delete-info">
+            <label>اسم الصلاحية</label>
+            <p>@Model.RoleName</p>
+        </div>
+
+        <div class="role-delete-info">
+            <label>الوصف</label>
+            <p>@Model.Description</p>
+        </div>
+
+        <form asp-controller="Admin"
+              asp-action="ConfirmDeleteRole"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="RoleID"
+                   value="@Model.RoleID" />
+
+            <div class="role-delete-actions">
+
+                <button type="submit"
+                        class="role-delete-confirm">
+                    تأكيد الحذف
+                </button>
+
+                <a asp-controller="Admin"
+                   asp-action="Roles"
+                   class="role-delete-cancel">
+                    إلغاء
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

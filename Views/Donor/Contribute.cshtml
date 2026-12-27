@@ -1,0 +1,90 @@
+﻿@model MousqeNeed.Models.Need
+
+@{
+    ViewData["Title"] = "تسجيل المساهمة";
+    Layout = "_Layout";
+
+    decimal remaining = Model.RequiredAmount - Model.SuppliedAmount;
+}
+
+<div class="container mt-5" dir="rtl">
+
+    <div class="card p-4 shadow-sm">
+
+        <h2 class="mb-3">تسجيل مساهمة مالية</h2>
+
+        <h4 class="text-primary">@Model.Description</h4>
+
+        <hr />
+
+        <p>
+            <strong>المبلغ المطلوب:</strong>
+            @Model.RequiredAmount.ToString("N2") د.ل
+        </p>
+
+        <p>
+            <strong>المبلغ الموفّر:</strong>
+            @Model.SuppliedAmount.ToString("N2") د.ل
+        </p>
+
+        <p>
+            <strong>المبلغ المتبقي:</strong>
+            <span class="text-success">
+                @remaining.ToString("N2") د.ل
+            </span>
+        </p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form asp-controller="Donor"
+              asp-action="Contribute"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="NeedID"
+                   value="@Model.NeedID" />
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    المبلغ الذي تريد المساهمة به (دينار ليبي)
+                </label>
+
+                <input type="number"
+                       id="amountInput"
+                       name="Amount"
+                       class="form-control"
+                       min="0.01"
+                       max="@remaining.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                       step="0.01"
+                       placeholder="أدخل المبلغ"
+                       required />
+
+                <small class="text-muted">
+                    يمكنك المساهمة بأي مبلغ لا يتجاوز المبلغ المتبقي.
+                </small>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                تأكيد المساهمة
+            </button>
+
+            <a asp-controller="Donor"
+               asp-action="Index"
+               class="btn btn-secondary">
+                رجوع
+            </a>
+
+        </form>
+
+    </div>
+
+</div>

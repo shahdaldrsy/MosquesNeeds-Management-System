@@ -1,0 +1,172 @@
+﻿@{
+    ViewBag.Title = "التقارير والإحصائيات";
+    Layout = "_Layout";
+
+    int mosques = ViewBag.MosquesCount;
+    int requests = ViewBag.RequestsCount;
+    int pending = ViewBag.PendingRequests;
+    int approved = ViewBag.ApprovedRequests;
+    int rejected = ViewBag.RejectedRequests;
+    int needs = ViewBag.NeedsCount;
+
+    decimal required = ViewBag.RequiredAmount;
+    decimal supplied = ViewBag.SuppliedAmount;
+    decimal remaining = ViewBag.RemainingAmount;
+
+    int contributions = ViewBag.ContributionsCount;
+    decimal contributionsAmount = ViewBag.ContributionsAmount;
+
+    double progress = required > 0
+        ? (double)(supplied / required) * 100
+        : 0;
+
+    progress = Math.Min(progress, 100);
+}
+
+<div class="reports-page" dir="rtl">
+
+    <div class="reports-header">
+        <div>
+            <h2>التقارير والإحصائيات</h2>
+            <p>نظرة عامة على طلبات ومبالغ احتياجات المساجد</p>
+        </div>
+
+        <div class="reports-header-actions">
+            <button type="button"
+                    class="btn btn-success"
+                    onclick="window.print()">
+                📄 إصدار التقرير PDF
+            </button>
+
+            <div class="header-icon">📊</div>
+        </div>
+    </div>
+
+    <!-- الإحصائيات العامة -->
+    <h5 class="section-title">الإحصائيات العامة</h5>
+
+    <div class="report-grid">
+
+        <div class="report-card blue">
+            <img src="~/logo.png"
+                 alt="شعار منظومة احتياجات المساجد"
+                 class="report-logo" />
+
+            <div>
+                <p>عدد المساجد</p>
+                <h3>@mosques</h3>
+            </div>
+        </div>
+
+        <div class="report-card purple">
+            <div class="card-icon">📋</div>
+            <div>
+                <p>إجمالي الطلبات</p>
+                <h3>@requests</h3>
+            </div>
+        </div>
+
+        <div class="report-card green">
+            <div class="card-icon">📦</div>
+            <div>
+                <p>عدد الاحتياجات</p>
+                <h3>@needs</h3>
+            </div>
+        </div>
+
+        <div class="report-card orange">
+            <div class="card-icon">🤝</div>
+            <div>
+                <p>عدد المساهمات</p>
+                <h3>@contributions</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- حالة الطلبات -->
+    <h5 class="section-title">حالة الطلبات</h5>
+
+    <div class="report-grid">
+
+        <div class="report-card yellow">
+            <div class="card-icon">⏳</div>
+            <div>
+                <p>قيد المراجعة</p>
+                <h3>@pending</h3>
+            </div>
+        </div>
+
+        <div class="report-card green">
+            <div class="card-icon">✓</div>
+            <div>
+                <p>الطلبات المقبولة</p>
+                <h3>@approved</h3>
+            </div>
+        </div>
+
+        <div class="report-card red">
+            <div class="card-icon">✕</div>
+            <div>
+                <p>الطلبات المرفوضة</p>
+                <h3>@rejected</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- الإحصائيات المالية -->
+    <h5 class="section-title">الإحصائيات المالية للاحتياجات</h5>
+
+    <div class="statistics-card">
+
+        <div class="quantity-grid">
+
+            <div class="quantity-item">
+                <span>إجمالي المبالغ المطلوبة</span>
+                <strong>@required.ToString("N2") د.ل</strong>
+            </div>
+
+            <div class="quantity-item">
+                <span>إجمالي المبالغ الموفّرة</span>
+                <strong class="green-text">
+                    @supplied.ToString("N2") د.ل
+                </strong>
+            </div>
+
+            <div class="quantity-item">
+                <span>إجمالي المبالغ المتبقية</span>
+                <strong class="orange-text">
+                    @remaining.ToString("N2") د.ل
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="progress-info">
+            <span>نسبة توفير الاحتياجات</span>
+            <strong>@progress.ToString("0.0")%</strong>
+        </div>
+
+        <progress class="report-progress"
+                  max="100"
+                  value="@progress">
+        </progress>
+
+    </div>
+
+    <!-- مساهمات المتبرعين -->
+    <h5 class="section-title">إحصائيات مساهمات المتبرعين</h5>
+
+    <div class="statistics-card contribution-card">
+
+        <div class="contribution-icon">🤝</div>
+
+        <div>
+            <p>إجمالي المبالغ المقدمة من المتبرعين</p>
+            <h3>@contributionsAmount.ToString("N2") د.ل</h3>
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,93 @@
+﻿@model List<MousqeNeed.Models.Need>
+
+@{
+    ViewData["Title"] = "الطلبات المتاحة";
+    Layout = "_Layout";
+
+    var requestGroups = Model
+        .GroupBy(n => n.RequestID)
+        .Select(g => new
+        {
+            Request = g.First().R_ID,
+            Needs = g.ToList(),
+            Required = g.Sum(n => n.RequiredAmount),
+            Supplied = g.Sum(n => n.SuppliedAmount)
+        })
+        .ToList();
+
+    var requiredRequests = requestGroups
+        .Where(g =>
+            g.Required > 0 &&
+            g.Supplied < g.Required)
+        .ToList();
+
+    var completedRequests = requestGroups
+        .Where(g =>
+            g.Required > 0 &&
+            g.Supplied >= g.Required)
+        .ToList();
+}
+
+<div class="container mt-5" dir="rtl">
+
+    <h2 class="fw-bold mb-4">الطلبات المتاحة للمساهمة</h2>
+
+    @if (ViewBag.TestMessage != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @ViewBag.TestMessage
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (requestGroups.Count == 0)
+    {
+        <div class="alert alert-info text-center">
+            لا توجد طلبات حالياً.
+        </div>
+    }
+    else
+    {
+        <!-- الطلبات الحالية -->
+        <h4 class="fw-bold mb-3">
+            الطلبات الحالية (@requiredRequests.Count)
+        </h4>
+
+        @if (requiredRequests.Count == 0)
+        {
+            <p class="text-muted mb-4">
+                لا توجد طلبات حالية.
+            </p>
+        }
+
+        @foreach (var item in requiredRequests)
+        {
+            @await Html.PartialAsync(
+                "DonorRequestCard",
+                item)
+        }
+
+        <hr class="my-5" />
+
+        <!-- الطلبات المكتملة -->
+        <h4 class="fw-bold mb-3">
+            الطلبات المكتملة (@completedRequests.Count)
+        </h4>
+
+        @if (completedRequests.Count == 0)
+        {
+            <p class="text-muted mb-4">
+                لا توجد طلبات مكتملة حالياً.
+            </p>
+        }
+
+        @foreach (var item in completedRequests)
+        {
+            @await Html.PartialAsync(
+                "DonorRequestCard",
+                item)
+        }
+    }
+
+</div>

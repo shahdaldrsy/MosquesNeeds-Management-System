@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "لوحة تحكم الموظف";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5" dir="rtl">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">لوحة تحكم الموظف</h2>
+        <p class="text-muted">مرحباً بك في منظومة احتياجات المساجد</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100 p-4">
+                <div class="mb-3">
+                    <span style="font-size:40px;">📋</span>
+                </div>
+
+                <h4 class="fw-bold">إدارة الطلبات</h4>
+
+                <p class="text-muted">
+                    عرض طلبات المساجد ومراجعتها ومتابعة حالتها.
+                </p>
+
+                <a asp-controller="Employee"
+                   asp-action="Requests"
+                   class="btn btn-primary mt-auto">
+                    عرض الطلبات
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100 p-4">
+                <div class="mb-3">
+                    <span style="font-size:40px;">📦</span>
+                </div>
+
+                <h4 class="fw-bold">الاحتياجات المتبقية</h4>
+
+                <p class="text-muted">
+                    متابعة الاحتياجات وإضافة الكميات التي تم توفيرها.
+                </p>
+
+                <a asp-controller="Employee"
+                   asp-action="AvailableNeeds"
+                   class="btn btn-primary mt-auto">
+                    عرض الاحتياجات
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</div>

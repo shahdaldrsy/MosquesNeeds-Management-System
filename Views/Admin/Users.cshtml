@@ -1,0 +1,164 @@
+﻿@model IEnumerable<MousqeNeed.Models.User>
+
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "إدارة المستخدمين";
+}
+
+<div class="users-page" dir="rtl">
+
+    <div class="users-heading">
+        <div>
+            <h2>إدارة المستخدمين</h2>
+            <p>عرض ومتابعة حسابات مستخدمي المنظومة</p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="AddUser"
+           class="add-user-btn">
+            <span>＋</span>
+            إضافة مستخدم جديد
+        </a>
+    </div>
+
+    <div class="users-summary">
+        <div class="summary-icon">♙</div>
+        <div>
+            <span>عدد المستخدمين</span>
+            <h2>@ViewBag.UsersCount</h2>
+        </div>
+    </div>
+
+    <div class="users-table-card">
+
+        <div class="table-heading">
+            <div>
+                <h4>قائمة المستخدمين</h4>
+                <p>جميع الحسابات المسجلة في المنظومة</p>
+            </div>
+
+            <span class="results-count">
+                @Model.Count() نتيجة
+            </span>
+        </div>
+
+        <form asp-controller="Admin"
+              asp-action="Users"
+              method="get"
+              class="users-search">
+
+            <div class="search-box">
+                <span>⌕</span>
+
+                <input type="text"
+                       name="search"
+                       value="@ViewBag.Search"
+                       placeholder="ابحث بالاسم أو البريد الإلكتروني أو الهاتف..." />
+            </div>
+
+            <button type="submit" class="search-btn">
+                بحث
+            </button>
+
+            <a asp-controller="Admin"
+               asp-action="Users"
+               class="reset-btn">
+                عرض الكل
+            </a>
+
+        </form>
+
+        <div class="table-responsive">
+
+            <table class="users-table">
+
+                <thead>
+                    <tr>
+                        <th>الرقم</th>
+                        <th>بيانات المستخدم</th>
+                        <th>رقم الهاتف</th>
+                        <th>الصلاحية</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Any())
+                    {
+                        @foreach (var user in Model)
+                        {
+                            <tr>
+
+                                <td class="user-number">
+                                    @(Model.ToList().IndexOf(user) + 1)
+                                </td>
+
+                                <td>
+                                    <div class="user-info">
+
+                                        <div class="user-avatar">
+                                            @(string.IsNullOrEmpty(user.UserName)
+                                                ? "؟"
+                                                : user.UserName.Substring(0, 1))
+                                        </div>
+
+                                        <div>
+                                            <strong>@user.UserName</strong>
+                                            <small>@user.Email</small>
+                                        </div>
+
+                                    </div>
+                                </td>
+
+                                <td class="phone-cell">
+                                    @user.Phone
+                                </td>
+
+                                <td>
+                                    <span class="role-badge">
+                                        @user.Role?.RoleName
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="user-actions">
+
+                                        <a asp-controller="Admin"
+                                           asp-action="EditUser"
+                                           asp-route-id="@user.UserID"
+                                           class="edit-btn">
+                                            ✎ تعديل
+                                        </a>
+
+                                        <a asp-controller="Admin"
+                                           asp-action="DeleteUser"
+                                           asp-route-id="@user.UserID"
+                                           class="delete-btn">
+                                            🗑 حذف
+                                        </a>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                لا توجد نتائج مطابقة للبحث.
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

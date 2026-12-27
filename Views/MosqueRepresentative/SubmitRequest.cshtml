@@ -1,0 +1,261 @@
+﻿@{
+    Layout = "_Layout";
+    ViewData["Title"] = "تقديم طلب احتياج";
+}
+
+<div class="container mt-5" dir="rtl">
+
+    <div class="card shadow-sm border-0 p-4">
+
+        <h3 class="text-primary mb-3">
+            تقديم طلب احتياج للمسجد
+        </h3>
+
+        <p class="text-secondary">
+            أدخل الاحتياجات والمبالغ المالية المطلوبة لكل احتياج،
+            وأرفق صورة واحدة توضح احتياجات الطلب بالكامل.
+        </p>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        <form asp-controller="MosqueRepresentative"
+              asp-action="SubmitRequest"
+              method="post"
+              enctype="multipart/form-data"
+              id="requestForm">
+
+            @Html.AntiForgeryToken()
+
+            <h5 class="mb-3">الاحتياجات</h5>
+
+            @for (int i = 0; i < 3; i++)
+            {
+                <div class="border rounded p-3 mb-3">
+
+                    <h6 class="text-primary mb-3">
+                        الاحتياج @(i + 1)
+                    </h6>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                وصف الاحتياج
+                            </label>
+
+                            <input type="text"
+                                   name="Description"
+                                   class="form-control description-input"
+                                   placeholder="مثلاً: صيانة المسجد"
+                                   maxlength="60" />
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">
+                                المبلغ المطلوب (دينار ليبي)
+                            </label>
+
+                            <input type="number"
+                                   name="RequiredAmount"
+                                   class="form-control amount-input"
+                                   min="0.01"
+                                   step="0.01"
+                                   placeholder="مثلاً: 300.00" />
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+            <hr />
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    صورة الطلب
+                </label>
+
+                <input type="file"
+                       name="Image"
+                       id="requestImage"
+                       class="form-control"
+                       accept=".jpg,.jpeg,.png,.webp"
+                       required />
+
+                <small class="text-muted">
+                    صورة واحدة تشمل احتياجات الطلب،
+                    والحد الأقصى 5 ميجابايت.
+                </small>
+
+            </div>
+
+            <div id="validationMessage"
+                 class="alert alert-danger"
+                 style="display:none;">
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-3">
+                تقديم الطلب
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <script>
+
+        document.getElementById("requestForm")
+            .addEventListener("submit", function (event) {
+
+                const descriptions =
+                    document.querySelectorAll(".description-input");
+
+                const amounts =
+                    document.querySelectorAll(".amount-input");
+
+                const image =
+                    document.getElementById("requestImage");
+
+                const message =
+                    document.getElementById("validationMessage");
+
+                message.style.display = "none";
+                message.textContent = "";
+
+                let hasValidNeed = false;
+
+                for (let i = 0; i < descriptions.length; i++) {
+
+                    const description =
+                        descriptions[i].value.trim();
+
+                    const amount =
+                        amounts[i].value.trim();
+
+                    if (description === "" && amount === "")
+                        continue;
+
+                    if (description === "" || amount === "") {
+
+                        event.preventDefault();
+
+                        message.textContent =
+                            "يرجى إدخال وصف الاحتياج والمبلغ المطلوب معاً.";
+
+                        message.style.display = "block";
+
+                        if (description === "")
+                            descriptions[i].focus();
+                        else
+                            amounts[i].focus();
+
+                        return;
+                    }
+
+                    const number = Number(amount);
+
+                    if (!Number.isFinite(number) ||
+                        number <= 0 ||
+                        Math.round(number * 100) !== number * 100) {
+
+                        event.preventDefault();
+
+                        message.textContent =
+                            "يرجى إدخال مبلغ صحيح أكبر من صفر، وبحد أقصى منزلتين عشريتين.";
+
+                        message.style.display = "block";
+
+                        amounts[i].focus();
+
+                        return;
+                    }
+
+                    hasValidNeed = true;
+                }
+
+                if (!hasValidNeed) {
+
+                    event.preventDefault();
+
+                    message.textContent =
+                        "يرجى إدخال احتياج واحد على الأقل.";
+
+                    message.style.display = "block";
+
+                    descriptions[0].focus();
+
+                    return;
+                }
+
+                if (image.files.length === 0) {
+
+                    event.preventDefault();
+
+                    message.textContent =
+                        "يرجى اختيار صورة للطلب.";
+
+                    message.style.display = "block";
+
+                    image.focus();
+
+                    return;
+                }
+
+                const file = image.files[0];
+
+                const allowedTypes = [
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp"
+                ];
+
+                if (!allowedTypes.includes(file.type)) {
+
+                    event.preventDefault();
+
+                    message.textContent =
+                        "صيغة الصورة غير مدعومة.";
+
+                    message.style.display = "block";
+
+                    return;
+                }
+
+                if (file.size > 5 * 1024 * 1024) {
+
+                    event.preventDefault();
+
+                    message.textContent =
+                        "حجم الصورة يجب ألا يتجاوز 5 ميجابايت.";
+
+                    message.style.display = "block";
+
+                    return;
+                }
+
+            });
+
+    </script>
+
+}

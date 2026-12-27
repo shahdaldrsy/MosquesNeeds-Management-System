@@ -1,0 +1,79 @@
+﻿@model MousqeNeed.Models.Need
+
+@{
+    ViewData["Title"] = "إضافة مبلغ موفّر";
+    Layout = "_Layout";
+
+    decimal remaining = Model.RequiredAmount - Model.SuppliedAmount;
+}
+
+<div class="container mt-5" dir="rtl">
+
+    <div class="card p-4 shadow-sm">
+
+        <h2 class="mb-3">إضافة مبلغ موفّر</h2>
+
+        <h4>@Model.Description</h4>
+
+        <p>
+            المبلغ المطلوب:
+            @Model.RequiredAmount.ToString("N2") د.ل
+        </p>
+
+        <p>
+            المبلغ الموفّر حالياً:
+            @Model.SuppliedAmount.ToString("N2") د.ل
+        </p>
+
+        <p>
+            المبلغ المتبقي:
+            @remaining.ToString("N2") د.ل
+        </p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form asp-controller="Employee"
+              asp-action="AddSuppliedQuantity"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="NeedID"
+                   value="@Model.NeedID" />
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    المبلغ الذي تم توفيره (دينار ليبي)
+                </label>
+
+                <input type="number"
+                       name="Amount"
+                       class="form-control"
+                       min="0.01"
+                       max="@remaining.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                       step="0.01"
+                       required />
+
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                حفظ المبلغ
+            </button>
+
+            <a asp-controller="Employee"
+               asp-action="AvailableNeeds"
+               class="btn btn-secondary">
+                رجوع
+            </a>
+
+        </form>
+
+    </div>
+</div>

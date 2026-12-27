@@ -1,0 +1,126 @@
+﻿@model IEnumerable<MousqeNeed.Models.Mosque>
+
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "إدارة المساجد";
+}
+
+<div class="users-page" dir="rtl">
+
+    <div class="users-heading">
+        <div>
+            <h2>إدارة المساجد</h2>
+            <p>عرض ومتابعة المساجد المسجلة في المنظومة</p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="AddMosque"
+           class="add-user-btn">
+            ＋ إضافة مسجد جديد
+        </a>
+    </div>
+
+    <div class="users-summary">
+        <div class="summary-icon">▣</div>
+        <div>
+            <span>إجمالي المساجد</span>
+            <h2>@ViewBag.MosquesCount</h2>
+        </div>
+    </div>
+
+    <div class="users-table-card">
+
+        <div class="table-heading">
+            <div>
+                <h4>قائمة المساجد</h4>
+                <p>جميع المساجد المسجلة</p>
+            </div>
+
+            <span class="results-count">
+                @Model.Count() نتيجة
+            </span>
+        </div>
+
+        <form asp-controller="Admin"
+              asp-action="Mosques"
+              method="get"
+              class="users-search">
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="text"
+                       name="search"
+                       value="@ViewBag.Search"
+                       placeholder="ابحث باسم المسجد أو العنوان..." />
+            </div>
+
+            <button type="submit" class="search-btn">بحث</button>
+
+            <a asp-controller="Admin"
+               asp-action="Mosques"
+               class="reset-btn">عرض الكل</a>
+
+        </form>
+
+        <div class="table-responsive">
+
+            <table class="users-table">
+
+                <thead>
+                    <tr>
+                        <th>الرقم</th>
+                        <th>اسم المسجد</th>
+                        <th>العنوان</th>
+                        <th>العمليات</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var mosque in Model)
+                        {
+                            <tr>
+                                <td>@mosque.MosqueID</td>
+
+                                <td>
+                                    <strong>@mosque.MosqueName</strong>
+                                </td>
+
+                                <td>@mosque.Address</td>
+
+                                <td>
+                                    <div class="user-actions">
+                                        <a asp-controller="Admin"
+                                           asp-action="EditMosque"
+                                           asp-route-id="@mosque.MosqueID"
+                                           class="edit-btn">
+                                            ✎ تعديل
+                                        </a>
+
+                                        <a asp-controller="Admin"
+                                           asp-action="DeleteMosque"
+                                           asp-route-id="@mosque.MosqueID"
+                                           class="delete-btn">
+                                            🗑 حذف
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="empty-message">
+                                لا توجد مساجد مطابقة للبحث.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+</div>

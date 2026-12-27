@@ -1,0 +1,187 @@
+﻿@model MousqeNeed.Models.Role
+
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "تعديل الصلاحية";
+}
+
+<style>
+    .role-edit-page {
+        padding: 30px;
+        direction: rtl;
+    }
+
+    .role-edit-heading {
+        margin-bottom: 25px;
+    }
+
+        .role-edit-heading h2 {
+            color: #263f52;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .role-edit-heading p {
+            color: #777;
+            margin: 0;
+        }
+
+    .role-edit-card {
+        max-width: 650px;
+        margin: 25px auto;
+        padding: 30px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.07);
+    }
+
+    .role-edit-group {
+        margin-bottom: 22px;
+    }
+
+        .role-edit-group label {
+            display: block;
+            color: #29465b;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .role-edit-group input,
+        .role-edit-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce1e6;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+            .role-edit-group input:focus,
+            .role-edit-group textarea:focus {
+                border-color: #376783;
+                box-shadow: 0 0 0 2px rgba(55,103,131,0.10);
+            }
+
+        .role-edit-group textarea {
+            resize: vertical;
+        }
+
+    .role-edit-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 30px;
+    }
+
+        .role-edit-actions button,
+        .role-edit-actions a {
+            border: none;
+            border-radius: 7px;
+            padding: 12px 25px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+    .role-edit-save {
+        background: #376783;
+        color: white;
+    }
+
+        .role-edit-save:hover {
+            background: #294e65;
+        }
+
+    .role-edit-cancel {
+        background: #e9edf1;
+        color: #34495e;
+    }
+
+        .role-edit-cancel:hover {
+            background: #dce2e8;
+        }
+
+    .role-edit-error {
+        background: #fff3f3;
+        color: #b83232;
+        padding: 12px;
+        border-radius: 7px;
+        margin-bottom: 20px;
+    }
+
+    .role-edit-validation {
+        color: #c94343;
+        font-size: 13px;
+    }
+</style>
+
+<div class="role-edit-page">
+
+    <div class="role-edit-heading">
+        <h2>تعديل الصلاحية</h2>
+        <p>تعديل اسم الصلاحية والوصف الخاص بها</p>
+    </div>
+
+    <div class="role-edit-card">
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="role-edit-error">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form asp-controller="Admin"
+              asp-action="EditRole"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="RoleID" />
+
+            <div class="role-edit-group">
+                <label asp-for="RoleName">اسم الصلاحية</label>
+
+                <input asp-for="RoleName"
+                       placeholder="أدخل اسم الصلاحية" />
+
+                <span asp-validation-for="RoleName"
+                      class="role-edit-validation"></span>
+            </div>
+
+            <div class="role-edit-group">
+                <label asp-for="Description">وصف الصلاحية</label>
+
+                <textarea asp-for="Description"
+                          rows="4"
+                          placeholder="أدخل وصف الصلاحية"></textarea>
+
+                <span asp-validation-for="Description"
+                      class="role-edit-validation"></span>
+            </div>
+
+            <div class="role-edit-actions">
+
+                <button type="submit" class="role-edit-save">
+                    حفظ التعديلات
+                </button>
+
+                <a asp-controller="Admin"
+                   asp-action="Roles"
+                   class="role-edit-cancel">
+                    إلغاء
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

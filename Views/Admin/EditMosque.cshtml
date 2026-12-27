@@ -1,0 +1,48 @@
+﻿@model MousqeNeed.Models.Mosque
+
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "تعديل بيانات المسجد";
+}
+
+<div class="users-page" dir="rtl">
+
+    <div class="users-heading">
+        <div>
+            <h2>تعديل بيانات المسجد</h2>
+            <p>تحديث اسم المسجد وعنوانه</p>
+        </div>
+    </div>
+
+    <div class="form-card">
+
+        <form asp-controller="Admin"
+              asp-action="EditMosque"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="@Model.MosqueID" />
+
+            <div class="form-group">
+                <label asp-for="MosqueName">اسم المسجد</label>
+                <input asp-for="MosqueName" class="form-control" />
+                <span asp-validation-for="MosqueName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Address">عنوان المسجد</label>
+                <input asp-for="Address" class="form-control" />
+                <span asp-validation-for="Address"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="save-btn">
+                حفظ التعديلات
+            </button>
+
+        </form>
+
+    </div>
+</div>

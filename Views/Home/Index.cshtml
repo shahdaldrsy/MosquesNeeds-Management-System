@@ -1,0 +1,164 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+<div class="home-page" dir="rtl">
+
+    <!-- الترحيب -->
+    <section class="home-welcome">
+
+        <div class="welcome-content">
+            <span class="welcome-tag">أهلاً وسهلاً بك</span>
+
+            <h1>منظومة احتياجات المساجد</h1>
+
+            <p>
+                منظومة تهدف إلى تنظيم احتياجات المساجد
+                وتسهيل تقديم الطلبات ومتابعتها والمساهمة في تلبيتها.
+            </p>
+        </div>
+
+        <div class="home-brand">
+            <img src="~/logo.png"
+                 alt="شعار منظومة احتياجات المساجد"
+                 class="home-logo" />
+
+        </div>
+
+    </section>
+
+    <!-- عن المنظومة -->
+    <section class="home-about">
+
+        <h2>عن المنظومة</h2>
+
+        <p>
+            نسعى من خلال هذه المنظومة إلى توفير وسيلة سهلة
+            ومنظمة لحصر احتياجات المساجد ومتابعة طلباتها،
+            وتعزيز التعاون في توفير مستلزماتها.
+        </p>
+
+    </section>
+
+    <!-- الخدمات -->
+    <section class="home-services">
+
+        <h2>خدمات المنظومة</h2>
+
+        <div class="services-grid">
+
+            @if (ViewBag.RoleName == "ممثل المسجد")
+            {
+                <div class="home-service-card">
+
+                    <div class="home-service-icon">
+                        <img src="~/logo.png"
+                             alt="شعار المنظومة"
+                             class="service-logo" />
+                    </div>
+
+                    <h3>تقديم طلب احتياج</h3>
+
+                    <p>
+                        إضافة احتياجات المسجد وتقديم طلب جديد.
+                    </p>
+
+                    <a asp-controller="Request"
+                       asp-action="SubmitRequest"
+                       class="btn">
+                        تقديم طلب
+                    </a>
+
+                </div>
+
+                <div class="home-service-card">
+
+                    <div class="home-service-icon">📋</div>
+
+                    <h3>طلباتي</h3>
+
+                    <p>
+                        متابعة حالة الطلبات ومعرفة ما إذا تمت الموافقة
+                        عليها أو رفضها أو ما زالت قيد المراجعة.
+                    </p>
+
+                    <a asp-controller="Request"
+                       asp-action="MyRequests"
+                       class="btn">
+                        عرض طلباتي
+                    </a>
+
+                </div>
+            }
+
+            @if (ViewBag.RoleName == "المتبرع")
+            {
+                <div class="home-service-card">
+
+                    <div class="home-service-icon">🤝</div>
+
+                    <h3>الاحتياجات المتاحة</h3>
+
+                    <p>
+                        عرض احتياجات المساجد والمساهمة في تلبيتها.
+                    </p>
+
+                    <a asp-controller="Contribution"
+                       asp-action="Index"
+                       class="btn">
+                        عرض الاحتياجات
+                    </a>
+
+                </div>
+            }
+
+            @if (ViewBag.RoleName == "الموظف")
+            {
+                <div class="home-service-card">
+
+                    <div class="home-service-icon">📦</div>
+
+                    <h3>إضافة كمية موفرة</h3>
+
+                    <p>
+                        متابعة الاحتياجات المتبقية وإضافة الكميات
+                        التي وفّرتها شؤون المساجد.
+                    </p>
+
+                    <a asp-controller="Employee"
+                       asp-action="AvailableNeeds"
+                       class="btn">
+                        عرض الاحتياجات
+                    </a>
+
+                </div>
+            }
+
+            <div class="home-service-card">
+
+                <div class="home-service-icon">📊</div>
+
+                <h3>التقارير</h3>
+
+                <p>
+                    عرض التقارير والإحصائيات الخاصة بالمنظومة.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- الرسالة -->
+    <section class="home-message">
+
+        <p>
+            ﴿ وَمَا تُنْفِقُوا مِنْ خَيْرٍ فَإِنَّ اللَّهَ بِهِ عَلِيمٌ ﴾
+        </p>
+
+        <span>سورة البقرة - الآية 272</span>
+
+    </section>
+
+</div>

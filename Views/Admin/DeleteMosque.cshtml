@@ -1,0 +1,60 @@
+﻿@model MousqeNeed.Models.Mosque
+
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "حذف المسجد";
+}
+
+<div class="users-page" dir="rtl">
+
+    <div class="users-heading">
+        <div>
+            <h2>حذف المسجد</h2>
+            <p>تأكيد حذف بيانات المسجد</p>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Mosques"
+           class="edit-btn">
+            رجوع
+        </a>
+    </div>
+
+    <div class="form-card">
+
+        <h3>هل أنت متأكد من حذف هذا المسجد؟</h3>
+
+        <div class="form-group">
+            <label>اسم المسجد</label>
+            <input value="@Model.MosqueName"
+                   class="form-control"
+                   readonly />
+        </div>
+
+        <div class="form-group">
+            <label>العنوان</label>
+            <input value="@Model.Address"
+                   class="form-control"
+                   readonly />
+        </div>
+
+        <p class="text-danger">
+            تنبيه: لا يمكن التراجع عن عملية الحذف.
+        </p>
+
+        <form asp-controller="Admin"
+              asp-action="ConfirmDeleteMosque"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="MosqueID" />
+
+            <button type="submit" class="delete-btn">
+                تأكيد الحذف
+            </button>
+
+        </form>
+
+    </div>
+</div>

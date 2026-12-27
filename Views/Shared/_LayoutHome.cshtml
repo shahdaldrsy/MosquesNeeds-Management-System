@@ -1,0 +1,224 @@
+﻿<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>@ViewBag.Title - MousqeNeed</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            background: #F5F9F4;
+            color: #263B2A;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            color: #287A35;
+        }
+
+        .home-header {
+            background: #287A35;
+            color: white;
+            padding: 20px 30px;
+            text-align: center;
+        }
+
+            .home-header h4 {
+                margin: 0;
+                color: white;
+                font-weight: bold;
+            }
+
+        .page-content {
+            min-height: calc(100vh - 130px);
+            padding: 30px;
+        }
+
+        .site-footer {
+            background: #287A35;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 350px;
+            max-width: calc(100% - 40px);
+            padding: 16px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .notification-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notification-icon {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .notification-message {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .notification-close {
+            border: none;
+            background: transparent;
+            font-size: 22px;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .notification.success {
+            border-right: 5px solid #287A35;
+            color: #287A35;
+            background: #EAF5E8;
+        }
+
+        .notification.info {
+            border-right: 5px solid #5CBB4A;
+            color: #287A35;
+            background: #EAF5E8;
+        }
+
+        .notification.warning {
+            border-right: 5px solid #e5a000;
+            color: #946200;
+            background: #fff8df;
+        }
+
+        .notification.error {
+            border-right: 5px solid #dc3545;
+            color: #b42332;
+            background: #fff0f0;
+        }
+
+        .notification.hide {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: 0.4s;
+        }
+
+        @@media (max-width: 768px) {
+            .page-content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="home-header">
+        <div class="d-flex align-items-center justify-content-center gap-3">
+            <img src="~/logo.png"
+                 alt="شعار منظومة احتياجات المساجد"
+                 style="width:55px; height:55px; object-fit:contain; border-radius:10px;" />
+
+            <h4 class="mb-0">منظومة احتياجات المساجد</h4>
+        </div>
+    </header>
+
+    <main class="page-content">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <p class="mb-0">© 2026 منظومة احتياجات المساجد</p>
+    </footer>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="notification success">
+            <div class="notification-content">
+                <span class="notification-icon">✓</span>
+                <span class="notification-message">@TempData["Success"]</span>
+            </div>
+            <button class="notification-close" onclick="closeNotification(this)">×</button>
+        </div>
+    }
+
+    @if (TempData["Info"] != null)
+    {
+        <div class="notification info">
+            <div class="notification-content">
+                <span class="notification-icon">ℹ</span>
+                <span class="notification-message">@TempData["Info"]</span>
+            </div>
+            <button class="notification-close" onclick="closeNotification(this)">×</button>
+        </div>
+    }
+
+    @if (TempData["Warning"] != null)
+    {
+        <div class="notification warning">
+            <div class="notification-content">
+                <span class="notification-icon">!</span>
+                <span class="notification-message">@TempData["Warning"]</span>
+            </div>
+            <button class="notification-close" onclick="closeNotification(this)">×</button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="notification error">
+            <div class="notification-content">
+                <span class="notification-icon">✕</span>
+                <span class="notification-message">@TempData["Error"]</span>
+            </div>
+            <button class="notification-close" onclick="closeNotification(this)">×</button>
+        </div>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        function closeNotification(button) {
+            const notification = button.closest('.notification');
+
+            if (notification) {
+                notification.classList.add('hide');
+
+                setTimeout(function () {
+                    notification.remove();
+                }, 400);
+            }
+        }
+
+        document.querySelectorAll('.notification').forEach(function (notification) {
+            setTimeout(function () {
+                if (notification.parentElement) {
+                    notification.classList.add('hide');
+
+                    setTimeout(function () {
+                        notification.remove();
+                    }, 400);
+                }
+            }, 5000);
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

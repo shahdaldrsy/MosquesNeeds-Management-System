@@ -1,0 +1,108 @@
+﻿@model IEnumerable<MousqeNeed.Models.User>
+
+@{
+    Layout = "_Layout";
+    ViewBag.Title = "لوحة التحكم";
+}
+
+<div class="dashboard" dir="rtl">
+
+    <div class="welcome-section">
+        <div>
+            <h2>مرحباً بك في لوحة التحكم</h2>
+            <p>إدارة ومتابعة منظومة احتياجات المساجد</p>
+        </div>
+
+        <div class="welcome-icon">✦</div>
+    </div>
+
+    <h4 class="section-title">ملخص النظام</h4>
+
+    <div class="stats-grid">
+
+        <div class="stat-card users-card">
+            <div class="stat-icon">♙</div>
+            <div>
+                <p>إجمالي المستخدمين</p>
+                <h2>@ViewBag.UsersCount</h2>
+            </div>
+        </div>
+
+        <div class="stat-card mosques-card">
+            <div class="stat-icon">▣</div>
+            <div>
+                <p>المساجد</p>
+                <h2>@ViewBag.MosquesCount</h2>
+            </div>
+        </div>
+
+        <div class="stat-card representatives-card">
+            <div class="stat-icon">♧</div>
+            <div>
+                <p>ممثلو المساجد</p>
+                <h2>@ViewBag.RepresentativesCount</h2>
+            </div>
+        </div>
+
+        <div class="stat-card employees-card">
+            <div class="stat-icon">♧</div>
+            <div>
+                <p>الموظفون</p>
+                <h2>@ViewBag.EmployeesCount</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <h4 class="section-title">الوصول السريع</h4>
+
+    <div class="quick-grid">
+
+        <a asp-controller="Admin"
+           asp-action="Users"
+           class="quick-card">
+
+            <div class="quick-icon users-icon">♙</div>
+
+            <div>
+                <h5>إدارة المستخدمين</h5>
+                <p>عرض وبحث وإضافة المستخدمين</p>
+            </div>
+
+            <span class="arrow">←</span>
+
+        </a>
+
+        <a asp-controller="Admin"
+           asp-action="AddMosque"
+           class="quick-card">
+
+            <div class="quick-icon mosques-icon">▣</div>
+
+            <div>
+                <h5>إضافة مسجد</h5>
+                <p>إضافة مسجد جديد للمنظومة</p>
+            </div>
+
+            <span class="arrow">←</span>
+
+        </a>
+
+        <a asp-controller="Admin"
+           asp-action="AddRole"
+           class="quick-card">
+
+            <div class="quick-icon roles-icon">⚙</div>
+
+            <div>
+                <h5>إضافة صلاحية</h5>
+                <p>إضافة دور جديد للنظام</p>
+            </div>
+
+            <span class="arrow">←</span>
+
+        </a>
+
+    </div>
+
+</div>

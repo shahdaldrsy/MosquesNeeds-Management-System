@@ -1,0 +1,286 @@
+﻿@using Microsoft.AspNetCore.Http
+
+@{
+    var roleName = Context.Session.GetString("RoleName");
+
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+
+    var isAdmin = roleName == "مدير النظام";
+    var isEmployee = roleName == "الموظف";
+
+    var homeController = "Home";
+    var homeAction = "Index";
+    var homeText = "الرئيسية";
+
+    if (roleName == "مدير النظام")
+    {
+        homeController = "Admin";
+        homeAction = "MainPage";
+        homeText = "لوحة التحكم";
+    }
+    else if (roleName == "الموظف")
+    {
+        homeController = "Employee";
+        homeAction = "Index";
+    }
+    else if (roleName == "المتبرع")
+    {
+        homeController = "Donor";
+        homeAction = "Index";
+        homeText = "الاحتياجات المتاحة";
+    }
+}
+
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>@ViewBag.Title - MousqeNeed</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+   
+</head>
+
+<body>
+
+    @if (isAdmin)
+    {
+        <div class="admin-wrapper">
+
+            <aside class="sidebar">
+
+                <div class="sidebar-brand">
+                    <img src="~/logo.png"
+                         alt="شعار منظومة احتياجات المساجد"
+                         class="app-logo" />
+
+                    <span>منظومة احتياجات المساجد</span>
+                </div>
+
+                <div class="sidebar-title">
+                    القائمة الرئيسية
+                </div>
+
+                <a asp-controller="Admin"
+                   asp-action="MainPage"
+                   class="@(currentAction == "MainPage" ? "active" : "")">
+                    <span>▦</span>
+                    لوحة التحكم
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Users"
+                   class="@(currentController == "Admin" && currentAction == "Users" ? "active" : "")">
+                    <span>♙</span>
+                    إدارة المستخدمين
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="ChangePassword">
+                    <span>🔑</span>
+                    تغيير كلمة المرور
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Mosques"
+                   class="@(currentAction == "Mosques" ? "active" : "")">
+                    <span>▣</span>
+                    إدارة المساجد
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Roles"
+                   class="@(currentAction == "Roles" ? "active" : "")">
+                    <span>⚙</span>
+                    إدارة الصلاحيات
+                </a>
+
+                <a asp-controller="Admin"
+                   asp-action="Employees"
+                   class="@(currentAction == "Employees" ? "active" : "")">
+                    <span>♙</span>
+                    إدارة الموظفين
+                </a>
+
+            </aside>
+
+            <div class="main-content">
+
+                <header class="topbar">
+
+                    <h4>@ViewBag.Title</h4>
+
+                    <div class="topbar-actions">
+
+                        <span class="admin-label">
+                            @roleName
+                        </span>
+
+                        <a href="javascript:history.back()"
+                           class="topbar-btn back-btn">
+                            ← رجوع
+                        </a>
+
+                        <a asp-controller="Account"
+                           asp-action="Logout"
+                           class="topbar-btn logout-btn">
+                            تسجيل الخروج
+                        </a>
+
+                    </div>
+
+                </header>
+
+                <main class="page-content">
+                    @RenderBody()
+                </main>
+
+            </div>
+
+        </div>
+    }
+    else
+    {
+        <div class="simple-wrapper">
+
+            <header class="topbar simple-topbar">
+
+                <div class="app-brand">
+
+                    <img src="~/logo.png"
+                         alt="شعار منظومة احتياجات المساجد"
+                         class="app-logo" />
+
+                    <h4 class="mb-0">منظومة احتياجات المساجد</h4>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <span class="role-label">
+                        @roleName
+                    </span>
+
+                    <a href="@Url.Action(homeAction, homeController)"
+                       class="topbar-btn home-btn">
+                        @homeText
+                    </a>
+
+                    @if (isEmployee)
+                    {
+                        <a asp-controller="Employee"
+                           asp-action="Reports"
+                           class="topbar-btn home-btn">
+                            التقارير والإحصائيات
+                        </a>
+                    }
+
+                    <a asp-controller="Account"
+                       asp-action="Logout"
+                       class="topbar-btn logout-btn">
+                        تسجيل الخروج
+                    </a>
+
+                </div>
+
+            </header>
+
+            <main class="page-content">
+                @RenderBody()
+            </main>
+
+            <footer class="site-footer">
+                <div class="container text-center">
+                    <p class="mb-0">
+                        © 2026 منظومة احتياجات المساجد
+                    </p>
+                </div>
+            </footer>
+
+        </div>
+    }
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="notification success">
+            <div class="notification-content">
+                <span class="notification-icon">✓</span>
+                <span class="notification-message">@TempData["Success"]</span>
+            </div>
+            <button class="notification-close" onclick="closeNotification(this)">×</button>
+        </div>
+    }
+
+    @if (TempData["Info"] != null)
+    {
+        <div class="notification info">
+            <div class="notification-content">
+                <span class="notification-icon">ℹ</span>
+                <span class="notification-message">@TempData["Info"]</span>
+            </div>
+            <button class="notification-close" onclick="closeNotification(this)">×</button>
+        </div>
+    }
+
+    @if (TempData["Warning"] != null)
+    {
+        <div class="notification warning">
+            <div class="notification-content">
+                <span class="notification-icon">!</span>
+                <span class="notification-message">@TempData["Warning"]</span>
+            </div>
+            <button class="notification-close" onclick="closeNotification(this)">×</button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="notification error">
+            <div class="notification-content">
+                <span class="notification-icon">✕</span>
+                <span class="notification-message">@TempData["Error"]</span>
+            </div>
+            <button class="notification-close" onclick="closeNotification(this)">×</button>
+        </div>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        function closeNotification(button) {
+            const notification = button.closest('.notification');
+
+            if (notification) {
+                notification.classList.add('hide');
+
+                setTimeout(function () {
+                    notification.remove();
+                }, 400);
+            }
+        }
+
+        document.querySelectorAll('.notification').forEach(function (notification) {
+            setTimeout(function () {
+                if (notification.parentElement) {
+                    notification.classList.add('hide');
+
+                    setTimeout(function () {
+                        notification.remove();
+                    }, 400);
+                }
+            }, 5000);
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

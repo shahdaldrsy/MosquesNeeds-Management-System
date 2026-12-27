@@ -1,0 +1,157 @@
+﻿@model List<MousqeNeed.Models.Need>
+
+@{
+    ViewData["Title"] = "تفاصيل الطلب";
+    Layout = "_Layout";
+
+    var request = ViewBag.Request as MousqeNeed.Models.Request;
+}
+
+<div class="container mt-5 mb-5" dir="rtl">
+
+    <h2 class="mb-4">تفاصيل الطلب</h2>
+
+    @if (request != null)
+    {
+        <!-- معلومات الطلب -->
+        <div class="card shadow-sm p-4 mb-4">
+
+            <h4 class="mb-3">معلومات الطلب</h4>
+
+            <p>
+                <strong>رقم الطلب:</strong>
+                @request.RequestID
+            </p>
+
+            <p>
+                <strong>تاريخ الطلب:</strong>
+                @request.RequestDate.ToString("yyyy/MM/dd")
+            </p>
+
+            <p>
+                <strong>حالة الطلب:</strong>
+
+                @if (request.Status == "قيد المراجعة")
+                {
+                    <span class="badge bg-warning text-dark">
+                        قيد المراجعة
+                    </span>
+                }
+                else if (request.Status == "مقبول")
+                {
+                    <span class="badge bg-success">
+                        مقبول
+                    </span>
+                }
+                else if (request.Status == "مرفوض")
+                {
+                    <span class="badge bg-danger">
+                        مرفوض
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">
+                        @request.Status
+                    </span>
+                }
+            </p>
+
+        </div>
+
+        <!-- ملاحظة حالة الطلب -->
+        @if (request.Status == "قيد المراجعة")
+        {
+            <div class="alert alert-warning mb-4">
+                <h5>الطلب قيد المراجعة</h5>
+                طلبك قيد المراجعة من قبل الموظف،
+                يرجى الانتظار حتى تتم مراجعته.
+            </div>
+        }
+        else if (request.Status == "مقبول")
+        {
+            <div class="alert alert-success mb-4">
+                <h5>تم قبول الطلب</h5>
+                تمت الموافقة على طلبك بنجاح،
+                ويمكنك متابعة الكميات التي تم توفيرها.
+            </div>
+        }
+        else if (request.Status == "مرفوض")
+        {
+            <div class="alert alert-danger mb-4">
+                <h5>تم رفض الطلب</h5>
+                لم تتم الموافقة على طلبك،
+                يرجى مراجعة الموظف لمعرفة التفاصيل.
+            </div>
+        }
+
+        <!-- الاحتياجات -->
+        <h4 class="mb-3">الاحتياجات المسجلة</h4>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover text-center">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>الاحتياج</th>
+                            <th>الكمية المطلوبة</th>
+                            <th>الكمية الموفرة</th>
+                            <th>الكمية المتبقية</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var need in Model)
+                        {
+                            <tr>
+                                <td>@need.Description</td>
+
+                                <td>
+                                    @need.RequiredAmount
+                                </td>
+
+                                <td>
+                                    @need.SuppliedAmount
+                                </td>
+
+                                <td>
+                                    @(need.RequiredAmount - need.SuppliedAmount)
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                لا توجد احتياجات مسجلة لهذا الطلب.
+            </div>
+        }
+
+        <a asp-controller="MosqueRepresentative"
+           asp-action="MyRequests"
+           class="btn btn-secondary mt-3">
+            العودة إلى طلباتي
+        </a>
+    }
+    else
+    {
+        <div class="alert alert-danger">
+            لم يتم العثور على بيانات الطلب.
+        </div>
+
+        <a asp-controller="MosqueRepresentative"
+           asp-action="MyRequests"
+           class="btn btn-secondary">
+            العودة إلى طلباتي
+        </a>
+    }
+
+</div>

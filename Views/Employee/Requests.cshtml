@@ -1,0 +1,60 @@
+﻿@model List<MousqeNeed.Models.Request>
+
+@{
+    ViewData["Title"] = "طلبات المساجد";
+
+    Layout = "_Layout";
+}
+
+<div class="container mt-5" dir="rtl">
+
+    <h2 class="mb-4">طلبات المساجد</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            لا توجد طلبات مقدمة حاليًا.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped text-center align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>رقم الطلب</th>
+                        <th>تاريخ الطلب</th>
+                        <th>اسم ممثل المسجد</th>
+                        <th>اسم المسجد</th>
+                        <th>حالة الطلب</th>
+                        <th>التفاصيل</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var request in Model)
+                    {
+                        <tr>
+                            <td>@request.RequestID</td>
+                            <td>@request.RequestDate.ToString("yyyy/MM/dd")</td>
+                            <td>@request.MR_ID?.MRFullName</td>
+                            <td>@request.MR_ID?.Mosque?.MosqueName</td>
+                            <td>@request.Status</td>
+                            <td>
+                                <a asp-controller="Employee"
+                                   asp-action="RequestDetails"
+                                   asp-route-id="@request.RequestID"
+                                   class="btn btn-primary btn-sm">
+                                    تفاصيل الطلب
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+
+</div>

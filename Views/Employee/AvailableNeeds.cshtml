@@ -1,0 +1,72 @@
+﻿@model List<MousqeNeed.Models.Need>
+
+@{
+    ViewData["Title"] = "الاحتياجات المتبقية";
+    Layout = "_Layout";
+}
+
+<div class="container mt-5" dir="rtl">
+
+    <h2 class="mb-4">الاحتياجات التي تحتاج إلى توفير</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            لا توجد احتياجات متبقية حالياً.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+
+            @foreach (var need in Model)
+            {
+                decimal remaining =
+                    need.RequiredAmount - need.SuppliedAmount;
+
+                <div class="col-md-6 mb-4">
+
+                    <div class="card p-3 shadow-sm h-100">
+
+                        <h4>@need.Description</h4>
+
+                        <hr />
+
+                        <p>
+                            المبلغ المطلوب:
+                            @need.RequiredAmount.ToString("N2") د.ل
+                        </p>
+
+                        <p>
+                            المبلغ الموفّر:
+                            @need.SuppliedAmount.ToString("N2") د.ل
+                        </p>
+
+                        <p>
+                            المبلغ المتبقي:
+                            @remaining.ToString("N2") د.ل
+                        </p>
+
+                        <a asp-controller="Employee"
+                           asp-action="AddSuppliedQuantity"
+                           asp-route-id="@need.NeedID"
+                           class="btn btn-primary mt-auto">
+                            إضافة مبلغ موفّر
+                        </a>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

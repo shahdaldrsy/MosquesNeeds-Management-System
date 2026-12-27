@@ -1,0 +1,164 @@
+﻿@model List<MousqeNeed.Models.Need>
+
+@{
+    ViewData["Title"] = "تفاصيل الطلب";
+    Layout = "_Layout";
+
+    var request = ViewBag.Request as MousqeNeed.Models.Request;
+}
+
+<div class="container mt-5" dir="rtl">
+
+    <h2 class="mb-4">تفاصيل الطلب</h2>
+
+    @if (request != null)
+    {
+        <div class="card shadow-sm p-3 mb-4">
+
+            <h5>رقم الطلب: @request.RequestID</h5>
+
+            <p>
+                تاريخ الطلب:
+                @request.RequestDate.ToString("yyyy/MM/dd")
+            </p>
+
+            <p>
+                المسجد:
+                @request.MR_ID?.Mosque?.MosqueName
+            </p>
+
+            <p>
+                حالة الطلب:
+
+                @if (request.Status == "قيد المراجعة")
+                {
+                    <span class="badge bg-warning text-dark">
+                        قيد المراجعة
+                    </span>
+                }
+                else if (request.Status == "مقبول")
+                {
+                    <span class="badge bg-success">مقبول</span>
+                }
+                else if (request.Status == "مرفوض")
+                {
+                    <span class="badge bg-danger">مرفوض</span>
+                }
+                else
+                {
+                    @request.Status
+                }
+            </p>
+
+        </div>
+    }
+
+    <h4 class="mb-3">الاحتياجات المطلوبة</h4>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            لا توجد احتياجات مسجلة لهذا الطلب.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped text-center align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>الاحتياج</th>
+                        <th>المبلغ المطلوب</th>
+                        <th>المبلغ الموفّر</th>
+                        <th>المبلغ المتبقي</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @foreach (var need in Model)
+                    {
+                        decimal remaining =
+                            need.RequiredAmount - need.SuppliedAmount;
+
+                        <tr>
+                            <td>@need.Description</td>
+
+                            <td>
+                                @need.RequiredAmount.ToString("N2") د.ل
+                            </td>
+
+                            <td>
+                                @need.SuppliedAmount.ToString("N2") د.ل
+                            </td>
+
+                            <td>
+                                @remaining.ToString("N2") د.ل
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="alert alert-info">
+            <strong>إجمالي مبالغ الطلب:</strong>
+            @Model.Sum(n => n.RequiredAmount).ToString("N2") د.ل
+        </div>
+    }
+
+    @if (request != null && request.Status == "قيد المراجعة")
+    {
+        <div class="card shadow-sm p-3 mt-4">
+
+            <h5 class="mb-3">مراجعة الطلب</h5>
+
+            <div class="d-flex gap-2">
+
+                <form asp-controller="Employee"
+                      asp-action="ApproveRequest"
+                      asp-route-id="@request.RequestID"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit"
+                            class="btn btn-success"
+                            onclick="return confirm('هل تريد الموافقة على هذا الطلب؟')">
+                        الموافقة على الطلب
+                    </button>
+
+                </form>
+
+                <form asp-controller="Employee"
+                      asp-action="RejectRequest"
+                      asp-route-id="@request.RequestID"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit"
+                            class="btn btn-danger"
+                            onclick="return confirm('هل تريد رفض هذا الطلب؟')">
+                        رفض الطلب
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    }
+
+    <a asp-controller="Employee"
+       asp-action="Requests"
+       class="btn btn-secondary mt-3">
+        العودة إلى الطلبات
+    </a>
+
+</div>

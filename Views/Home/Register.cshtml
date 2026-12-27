@@ -1,0 +1,71 @@
+﻿@{
+    ViewData["Title"] = "إنشاء حساب متبرع";
+    Layout = "_LayoutHome";
+}
+
+<div class="container mt-5" dir="rtl">
+
+    <div class="card shadow-sm p-4 mx-auto" style="max-width:600px">
+
+        <h2 class="text-center mb-4">إنشاء حساب مستخدم </h2>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form asp-controller="Account"
+              asp-action="Register"
+              method="post">
+
+            <div class="mb-3">
+                <label class="form-label">الاسم الكامل</label>
+                <input type="text"
+                       name="DFullName"
+                       class="form-control"
+                       required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">رقم الهاتف</label>
+                <input type="text"
+                       name="Dphone"
+                       class="form-control"
+                       required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">البريد الإلكتروني</label>
+                <input type="email"
+                       name="DEmail"
+                       class="form-control"
+                       required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">كلمة المرور</label>
+                <input type="password"
+                       name="Password"
+                       class="form-control"
+                       required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">تأكيد كلمة المرور</label>
+                <input type="password"
+                       name="ConfirmPassword"
+                       class="form-control"
+                       required />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                إنشاء الحساب
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

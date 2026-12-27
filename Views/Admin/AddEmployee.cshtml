@@ -1,0 +1,56 @@
+﻿@{
+    Layout = "_Layout";
+}
+
+<div class="admin-container">
+    <div class="admin-form-card">
+
+        <h2>إضافة موظف جديد</h2>
+        <p>أدخلي بيانات الموظف لإنشاء حساب جديد له في المنظومة.</p>
+
+        <form action="/Admin/AddEmployee" method="post">
+
+            <h3>بيانات الموظف</h3>
+
+            <div class="mosque-fields">
+
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" name="EFullName"
+                           class="form-control" required />
+                </div>
+
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="text" name="Ephone"
+                           class="form-control" required />
+                </div>
+
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" name="E_Email"
+                           class="form-control" required />
+                </div>
+
+                <div class="form-group">
+                    <label>المسمى الوظيفي</label>
+                    <input type="text" name="JobTitle"
+                           class="form-control" required />
+                </div>
+
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" name="Password"
+                           class="form-control" required />
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn-primary">
+                إضافة الموظف
+            </button>
+
+        </form>
+
+    </div>
+</div>

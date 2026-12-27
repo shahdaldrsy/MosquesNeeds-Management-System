@@ -1,0 +1,152 @@
+﻿@model dynamic
+
+@{
+    var request = Model.Request;
+    var needs = Model.Needs;
+
+    decimal required = Model.Required;
+    decimal supplied = Model.Supplied;
+
+    decimal remaining = required - supplied;
+
+    int percentage = required > 0
+        ? (int)Math.Round((supplied / required) * 100)
+        : 0;
+
+    var mosque = request?.MR_ID?.Mosque;
+
+    string imagePath = request?.ImagePath;
+}
+
+<div class="col-md-6 col-lg-6 mb-4">
+    <div class="card shadow-sm border-0 h-100">
+
+        @if (!string.IsNullOrEmpty(imagePath))
+        {
+            <img src="@imagePath"
+                 class="card-img-top"
+                 alt="صورة الطلب"
+                 style="height:210px; object-fit:cover;" />
+        }
+        else
+        {
+            <div class="bg-light d-flex align-items-center justify-content-center"
+                 style="height:210px;">
+                <span class="text-muted">لا توجد صورة للطلب</span>
+            </div>
+        }
+
+        <div class="card-body">
+
+            <h5 class="fw-bold text-primary">
+                طلب احتياجات المسجد
+            </h5>
+
+            <p class="mb-2">
+                <strong>اسم المسجد:</strong>
+                @(mosque?.MosqueName ?? "غير محدد")
+            </p>
+
+            <p class="mb-3">
+                <strong>العنوان:</strong>
+                @(mosque?.Address ?? "غير محدد")
+            </p>
+
+            <hr />
+
+            <div class="d-flex justify-content-between mb-2">
+                <span>نسبة الإنجاز</span>
+                <strong>@percentage%</strong>
+            </div>
+
+            <div class="progress mb-3" style="height:12px;">
+                <div class="progress-bar bg-success"
+                     role="progressbar"
+                     style="width:@percentage%"
+                     aria-valuenow="@percentage"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+                </div>
+            </div>
+
+            <p class="mb-1">
+                <strong>المبلغ المطلوب:</strong>
+                @required.ToString("N2") د.ل
+            </p>
+
+            <p class="mb-1">
+                <strong>المبلغ الموفّر:</strong>
+                @supplied.ToString("N2") د.ل
+            </p>
+
+            <p class="mb-3">
+                <strong>المبلغ المتبقي:</strong>
+                <span class="text-danger fw-bold">
+                    @remaining.ToString("N2") د.ل
+                </span>
+            </p>
+
+            <button class="btn btn-outline-primary w-100"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#details-@request.RequestID">
+                تفاصيل الطلب
+            </button>
+
+            <div class="collapse mt-3"
+                 id="details-@request.RequestID">
+
+                <hr />
+
+                <h6 class="fw-bold mb-3">احتياجات المسجد</h6>
+
+                @foreach (var need in needs)
+                {
+                    decimal needRemaining =
+                        need.RequiredAmount - need.SuppliedAmount;
+
+                    <div class="border rounded p-3 mb-3">
+
+                        <h6 class="text-primary">
+                            @need.Description
+                        </h6>
+
+                        <p class="mb-1">
+                            المبلغ المطلوب:
+                            @need.RequiredAmount.ToString("N2") د.ل
+                        </p>
+
+                        <p class="mb-1">
+                            المبلغ الموفّر:
+                            @need.SuppliedAmount.ToString("N2") د.ل
+                        </p>
+
+                        <p class="mb-2">
+                            المبلغ المتبقي:
+                            @needRemaining.ToString("N2") د.ل
+                        </p>
+
+                        @if (needRemaining > 0)
+                        {
+                            <a asp-controller="Donor"
+                               asp-action="Contribute"
+                               asp-route-id="@need.NeedID"
+                               class="btn btn-primary btn-sm">
+                                المساهمة في هذا الاحتياج
+                            </a>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">
+                                مكتمل
+                            </span>
+                        }
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+    </div>
+</div>
